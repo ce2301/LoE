@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Life of Excellence — first-person travel and lifestyle content. Everywhere worth being.">
+  <meta name="description" content="Life of Excellence — travel, culture, and the experiences most men only imagine.">
   <title>Life of Excellence</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -389,68 +389,17 @@
       padding: 28px;
     }
 
-    /* Viewfinder corners */
-    .footage-frame::before,
-    .footage-frame::after {
-      content: '';
-      position: absolute;
-      width: 28px;
-      height: 28px;
-      opacity: 0.45;
+    .scene-coord {
+      font-size: 9px;
+      letter-spacing: 0.32em;
+      color: rgba(200, 150, 60, 0.3);
     }
 
-    .footage-frame::before {
-      top: 20px; left: 20px;
-      border-left: 1px solid var(--gold);
-      border-top: 1px solid var(--gold);
-    }
-
-    .footage-frame::after {
-      bottom: 20px; right: 20px;
-      border-right: 1px solid var(--gold);
-      border-bottom: 1px solid var(--gold);
-    }
-
-    .frame-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-    }
-
-    .frame-rec {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 8px;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: rgba(200, 60, 60, 0.7);
-    }
-
-    .rec-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: rgba(200, 60, 60, 0.8);
-      animation: blink 1.8s ease-in-out infinite;
-    }
-
-    @keyframes blink {
-      0%, 100% { opacity: 1; }
-      50%       { opacity: 0.2; }
-    }
-
-    .frame-meta {
-      font-size: 8px;
-      letter-spacing: 0.2em;
-      color: rgba(200, 150, 60, 0.4);
-    }
-
-    .frame-bottom {
+    .scene-caption {
       font-size: 9px;
       letter-spacing: 0.25em;
       text-transform: uppercase;
-      color: var(--text-muted);
+      color: rgba(122, 114, 104, 0.45);
     }
 
     .footage-copy .s-label { margin-bottom: 36px; }
@@ -806,7 +755,7 @@
         worth<br>
         <em>being.</em>
       </h1>
-      <p class="hero-sub">First-person travel. Cinematic living. A lifestyle brand built around the places, people, and moments that define a life well moved through.</p>
+      <p class="hero-sub">The places most men only scroll past. The dinners, the coastlines, the moments everyone imagines and few actually live. This is what the other side of that line looks like.</p>
       <div class="hero-ctas">
         <a href="#follow"     class="btn-primary">Follow the Journey</a>
         <a href="#experience" class="btn-ghost">See what we do</a>
@@ -845,8 +794,8 @@
 
         <div class="exp-card fade-up" style="transition-delay:0.28s">
           <div class="card-num">03</div>
-          <h3 class="card-title">Perspective</h3>
-          <p class="card-body">First-person. Always. We don't show you the life — we put you in it. POV footage from Meta smart glasses. The view from inside the experience, not watching it happen from the outside.</p>
+          <h3 class="card-title">Moments</h3>
+          <p class="card-body">The candlelit dinner on the harbor. The Porsche on a coast road at dusk. The boutique hotel only twelve rooms wide. These aren't aspirations — they're Tuesday. The specific experiences that separate the men who move from the men who watch.</p>
         </div>
       </div>
     </div>
@@ -856,20 +805,14 @@
   <section id="footage">
     <div class="inner">
       <div class="footage-frame fade-up">
-        <div class="frame-top">
-          <div class="frame-rec">
-            <div class="rec-dot"></div>
-            REC
-          </div>
-          <div class="frame-meta">POV — META GLASSES</div>
-        </div>
-        <div class="frame-bottom">First-person footage library — in production</div>
+        <div class="scene-coord">38° 43' N — 9° 8' W</div>
+        <div class="scene-caption">Lisbon — the harbor at blue hour</div>
       </div>
 
       <div class="footage-copy fade-up" style="transition-delay:0.18s">
         <p class="s-label">The Footage</p>
         <h2 class="footage-title">You don't watch it.<br>You're in it.</h2>
-        <p class="footage-body">Every frame is shot from inside the experience. No camera crew. No tripod. The Meta glasses see what we see — and the iPhone catches what they miss. The result is a growing library of first-person travel footage that doesn't exist anywhere else.</p>
+        <p class="footage-body">A Porsche on a coast road at last light. A harbor dinner while the city goes dark below you. A rooftop in a city most people fly over without stopping. A private crossing — just open water and whatever comes next. These aren't productions. They're experiences. And every one of them belongs here.</p>
         <ul class="scene-list">
           <li>Harbor crossings at first light</li>
           <li>Rooftop dinners above the city</li>
@@ -897,8 +840,8 @@
               <span class="stat-lbl">Core Audience</span>
             </div>
             <div class="stat">
-              <span class="stat-val">POV</span>
-              <span class="stat-lbl">Format</span>
+              <span class="stat-val">Global</span>
+              <span class="stat-lbl">Destinations</span>
             </div>
             <div class="stat">
               <span class="stat-val">Travel</span>
@@ -927,8 +870,8 @@
         <div>
           <div class="biz-label-block fade-up">Content Licensing</div>
           <h2 class="biz-headline fade-up">The library<br>is growing.</h2>
-          <p class="biz-body fade-up">We're building a first-person travel footage library unlike anything currently in production. POV from Meta smart glasses. Cinematic iPhone. Real experiences in real destinations — no sets, no simulations, no stock. If you're a media company, streaming platform, editorial brand, or travel company that needs this aesthetic, we're building exactly what you're looking for.</p>
-          <p class="biz-body fade-up" style="margin-bottom:0">Footage licensing. Branded content packages. Format development. Let's talk about what fits your production pipeline.</p>
+          <p class="biz-body fade-up">We're building a travel content library unlike anything currently in production. Real experiences in real destinations — a Porsche on a coast road, candlelit harbor dinners, boutique hotels in cities most brands never find. No sets. No simulations. No stock. The aesthetic brands are looking for but can't manufacture.</p>
+          <p class="biz-body fade-up" style="margin-bottom:0">Content licensing. Branded packages. Format development. Tell us what you're building and we'll tell you what fits.</p>
         </div>
 
         <div class="biz-right fade-up" style="transition-delay:0.2s">
