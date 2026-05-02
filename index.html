@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Life of Excellence — travel, culture, and the experiences most men only imagine.">
+  <meta name="description" content="Life of Excellence — the standard most men can only feel through a screen.">
   <title>Life of Excellence</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -120,7 +120,6 @@
         linear-gradient(155deg, #0b0c13 0%, #080808 45%, #0c0809 100%);
     }
 
-    /* SVG grain overlay */
     .hero-grain {
       position: absolute;
       inset: 0;
@@ -130,12 +129,9 @@
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
     }
 
-    /* Subtle horizon line */
     .hero-horizon {
       position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
+      bottom: 0; left: 0; right: 0;
       height: 320px;
       z-index: 1;
       background: linear-gradient(to top, rgba(8,8,8,0.6) 0%, transparent 100%);
@@ -230,7 +226,6 @@
     .btn-ghost::after { content: '→'; }
     .btn-ghost:hover { color: var(--text); }
 
-    /* Scroll indicator */
     .hero-scroll {
       position: absolute;
       right: 56px;
@@ -362,7 +357,7 @@
       line-height: 1.88;
     }
 
-    /* ─── Footage ─────────────────────────────────────────────── */
+    /* ─── The Life ────────────────────────────────────────────── */
     #footage {
       background: var(--bg);
       border-top: 1px solid rgba(255,255,255,0.04);
@@ -406,7 +401,7 @@
 
     .footage-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(36px, 4vw, 58px);
+      font-size: clamp(32px, 3.8vw, 54px);
       font-weight: 300;
       line-height: 1.1;
       letter-spacing: -0.01em;
@@ -446,7 +441,7 @@
       opacity: 0.6;
     }
 
-    /* ─── Partners ────────────────────────────────────────────── */
+    /* ─── Partners + Licensing ────────────────────────────────── */
     #partners {
       background: var(--bg-2);
       border-top: 1px solid rgba(255,255,255,0.04);
@@ -560,6 +555,117 @@
       font-size: 11px;
       color: var(--text-muted);
       line-height: 1.75;
+    }
+
+    /* ─── Merch ───────────────────────────────────────────────── */
+    #merch {
+      background: var(--bg-3);
+      border-top: 1px solid rgba(255,255,255,0.04);
+    }
+
+    #merch .inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 96px;
+      align-items: center;
+    }
+
+    .merch-eyebrow {
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .merch-eyebrow::before {
+      content: '';
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .merch-mark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(44px, 6vw, 80px);
+      font-weight: 300;
+      letter-spacing: 0.03em;
+      color: var(--cream);
+      line-height: 1.05;
+      margin-bottom: 16px;
+    }
+
+    .merch-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--gold);
+      margin-bottom: 28px;
+      letter-spacing: 0.03em;
+    }
+
+    .merch-body {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.9;
+      margin-bottom: 40px;
+      max-width: 400px;
+    }
+
+    .merch-form {
+      display: flex;
+      border: 1px solid rgba(255,255,255,0.1);
+      max-width: 400px;
+    }
+
+    .merch-visual {
+      aspect-ratio: 1;
+      background:
+        radial-gradient(ellipse at 50% 50%, rgba(185,125,45,0.06) 0%, transparent 70%),
+        var(--bg-2);
+      border: 1px solid rgba(255,255,255,0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .merch-badge { text-align: center; }
+
+    .merch-rule {
+      display: block;
+      width: 48px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.35;
+      margin: 0 auto;
+    }
+
+    .merch-rule-top  { margin-bottom: 24px; }
+    .merch-rule-bot  { margin-top: 24px; }
+
+    .merch-badge-initials {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(72px, 9vw, 112px);
+      font-weight: 300;
+      letter-spacing: 0.1em;
+      color: var(--cream);
+      display: block;
+      line-height: 1;
+    }
+
+    .merch-badge-name {
+      font-size: 8px;
+      letter-spacing: 0.55em;
+      text-transform: uppercase;
+      color: rgba(200, 150, 60, 0.4);
+      display: block;
+      margin-top: 14px;
     }
 
     /* ─── Follow ──────────────────────────────────────────────── */
@@ -723,6 +829,9 @@
       .biz-right { padding-top: 0; }
       .biz-stats { flex-wrap: wrap; gap: 28px; }
 
+      #merch .inner { grid-template-columns: 1fr; gap: 56px; }
+      .merch-visual { aspect-ratio: 4/3; max-width: 400px; }
+
       .social-row { flex-direction: column; align-items: center; }
 
       footer { flex-direction: column; gap: 10px; text-align: center; padding: 24px; }
@@ -738,6 +847,7 @@
       <a href="#experience" class="nav-link">The Experience</a>
       <a href="#partners"   class="nav-link">Brand Partners</a>
       <a href="#licensing"  class="nav-link">Licensing</a>
+      <a href="#merch"      class="nav-link">Merch</a>
       <a href="#follow"     class="nav-cta">Follow</a>
     </div>
   </nav>
@@ -751,11 +861,11 @@
     <div class="hero-content">
       <p class="hero-label">Life of Excellence</p>
       <h1 class="hero-tagline">
-        Everywhere<br>
-        worth<br>
-        <em>being.</em>
+        Feel<br>
+        what you<br>
+        <em>can't touch.</em>
       </h1>
-      <p class="hero-sub">The places most men only scroll past. The dinners, the coastlines, the moments everyone imagines and few actually live. This is what the other side of that line looks like.</p>
+      <p class="hero-sub">The dinners nobody posts about. The rooms most men never enter. The company most men never keep. The standard — documented.</p>
       <div class="hero-ctas">
         <a href="#follow"     class="btn-primary">Follow the Journey</a>
         <a href="#experience" class="btn-ghost">See what we do</a>
@@ -774,52 +884,52 @@
       <div class="exp-header fade-up">
         <div>
           <p class="s-label">The Experience</p>
-          <h2 class="exp-title">Three things.<br>Every time.</h2>
+          <h2 class="exp-title">The standard,<br>applied.</h2>
         </div>
-        <p class="exp-desc">Life of Excellence is built around three elements that define the way we move through the world. Not content pillars. Not trends. A way of being.</p>
+        <p class="exp-desc">Life of Excellence is built on one rule: accept nothing below the level you've decided on. The world filters itself pretty quickly after that.</p>
       </div>
 
       <div class="exp-grid">
         <div class="exp-card fade-up">
           <div class="card-num">01</div>
           <h3 class="card-title">Places</h3>
-          <p class="card-body">The harbors, the coastlines, the cities worth arriving in. Ferry crossings at dawn. Rooftop dinners above a skyline you've never stood in front of. The world's corners that reward the men who move.</p>
+          <p class="card-body">The harbor in a city most men have never heard of. The coast road nobody maps. The table where the reservation doesn't exist on any app. Places chosen by one question only: is this somewhere worth being?</p>
         </div>
 
         <div class="exp-card fade-up" style="transition-delay:0.14s">
           <div class="card-num">02</div>
-          <h3 class="card-title">People</h3>
-          <p class="card-body">Culture isn't observed from a distance — it's entered. Every destination is defined by the people who make it real. Beautiful, present, alive. We're not watching the world. We're in it.</p>
+          <h3 class="card-title">Company</h3>
+          <p class="card-body">Excellence attracts excellence. The people in this world carry themselves at a certain level. They don't announce it. You either recognize it when you're near it, or you don't. That's the filter.</p>
         </div>
 
         <div class="exp-card fade-up" style="transition-delay:0.28s">
           <div class="card-num">03</div>
-          <h3 class="card-title">Moments</h3>
-          <p class="card-body">The candlelit dinner on the harbor. The Porsche on a coast road at dusk. The boutique hotel only twelve rooms wide. These aren't aspirations — they're Tuesday. The specific experiences that separate the men who move from the men who watch.</p>
+          <h3 class="card-title">Standard</h3>
+          <p class="card-body">Hanes doesn't touch this body. The car doesn't need a badge. The restaurant doesn't need a sign. The hotel has twelve rooms and no vacancies. This is what the standard looks like when it isn't up for debate.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ── The Footage ───────────────────────────────────────────── -->
+  <!-- ── The Life ──────────────────────────────────────────────── -->
   <section id="footage">
     <div class="inner">
       <div class="footage-frame fade-up">
         <div class="scene-coord">38° 43' N — 9° 8' W</div>
-        <div class="scene-caption">Lisbon — the harbor at blue hour</div>
+        <div class="scene-caption">Lisbon — the other side</div>
       </div>
 
       <div class="footage-copy fade-up" style="transition-delay:0.18s">
-        <p class="s-label">The Footage</p>
-        <h2 class="footage-title">You don't watch it.<br>You're in it.</h2>
-        <p class="footage-body">A Porsche on a coast road at last light. A harbor dinner while the city goes dark below you. A rooftop in a city most people fly over without stopping. A private crossing — just open water and whatever comes next. These aren't productions. They're experiences. And every one of them belongs here.</p>
+        <p class="s-label">The Life</p>
+        <h2 class="footage-title">The distance between<br>your life and<br>this one.</h2>
+        <p class="footage-body">A Porsche on a coastal road with nothing ahead but open ocean. The dinner reservation that doesn't exist on any app. A city most men Google but never actually book. A hotel where twelve rooms face the harbor and the table is already set. You can feel it from here.</p>
         <ul class="scene-list">
-          <li>Harbor crossings at first light</li>
-          <li>Rooftop dinners above the city</li>
-          <li>Coastlines you haven't stood on yet</li>
-          <li>Ferry decks in open water</li>
-          <li>Streets nobody puts on a postcard</li>
-          <li>The moments between the moments</li>
+          <li>The dinner reservation that doesn't exist</li>
+          <li>The coast road after midnight</li>
+          <li>Harbors before the tourists arrive</li>
+          <li>Rooms that don't appear on booking sites</li>
+          <li>The company that comes with this life</li>
+          <li>The moments most men only imagine</li>
         </ul>
       </div>
     </div>
@@ -831,8 +941,8 @@
       <div class="biz-grid">
         <div>
           <div class="biz-label-block fade-up">Brand Partners</div>
-          <h2 class="biz-headline fade-up">Reach men<br>who move.</h2>
-          <p class="biz-body fade-up">Life of Excellence reaches men 25–45. Decision-makers. Travelers. Buyers. Men who have already decided to live differently and are looking for brands that understand that. They don't respond to interruption. They respond to alignment.</p>
+          <h2 class="biz-headline fade-up">Reach men<br>who don't settle.</h2>
+          <p class="biz-body fade-up">Life of Excellence reaches men 25–45 who have already decided to live at a certain level. Not aspirational — arrived. They buy what fits the standard and ignore everything else. If your brand belongs in this world, there's a conversation to have.</p>
 
           <div class="biz-stats fade-up">
             <div class="stat">
@@ -844,12 +954,12 @@
               <span class="stat-lbl">Destinations</span>
             </div>
             <div class="stat">
-              <span class="stat-val">Travel</span>
+              <span class="stat-val">Premium</span>
               <span class="stat-lbl">Vertical</span>
             </div>
           </div>
 
-          <p class="biz-body fade-up" style="margin-bottom:0">Brand deal inquiries, partnership proposals, and co-production opportunities. If your brand belongs in the life we're documenting, let's talk.</p>
+          <p class="biz-body fade-up" style="margin-bottom:0">Brand deal inquiries, co-production opportunities, and partnership proposals. The bar is real. If your brand belongs here, you already know it.</p>
         </div>
 
         <div class="biz-right fade-up" style="transition-delay:0.2s">
@@ -869,9 +979,9 @@
       <div class="biz-grid">
         <div>
           <div class="biz-label-block fade-up">Content Licensing</div>
-          <h2 class="biz-headline fade-up">The library<br>is growing.</h2>
-          <p class="biz-body fade-up">We're building a travel content library unlike anything currently in production. Real experiences in real destinations — a Porsche on a coast road, candlelit harbor dinners, boutique hotels in cities most brands never find. No sets. No simulations. No stock. The aesthetic brands are looking for but can't manufacture.</p>
-          <p class="biz-body fade-up" style="margin-bottom:0">Content licensing. Branded packages. Format development. Tell us what you're building and we'll tell you what fits.</p>
+          <h2 class="biz-headline fade-up">They can't<br>manufacture this.</h2>
+          <p class="biz-body fade-up">Real experiences at a level most productions can't fake. Not stock footage. Not a set. The actual dinner, the actual coast road, the actual hotel with twelve rooms and no vacancy. If your production needs the feeling that only comes from the real thing, this is where you get it.</p>
+          <p class="biz-body fade-up" style="margin-bottom:0">Content licensing. Branded packages. Format development. Tell us what you're building.</p>
         </div>
 
         <div class="biz-right fade-up" style="transition-delay:0.2s">
@@ -885,11 +995,36 @@
     </div>
   </section>
 
+  <!-- ── Merch ──────────────────────────────────────────────────── -->
+  <section id="merch">
+    <div class="inner">
+      <div class="fade-up">
+        <div class="merch-eyebrow">The Brand</div>
+        <p class="merch-mark">Life of Excellence</p>
+        <p class="merch-tagline">The standard, worn.</p>
+        <p class="merch-body">Hats. Shirts. Hoodies. The brand mark, clean and uncompromising. Nothing else on it. First drop coming soon — get on the list.</p>
+        <form class="merch-form" onsubmit="onMerch(event)">
+          <input type="email" class="email-field" placeholder="your@email.com" required>
+          <button type="submit" class="email-btn">Notify Me</button>
+        </form>
+      </div>
+
+      <div class="merch-visual fade-up" style="transition-delay:0.2s">
+        <div class="merch-badge">
+          <span class="merch-rule merch-rule-top"></span>
+          <span class="merch-badge-initials">LOE</span>
+          <span class="merch-badge-name">Life of Excellence</span>
+          <span class="merch-rule merch-rule-bot"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ── Follow ────────────────────────────────────────────────── -->
   <section id="follow">
     <div class="inner">
       <p class="follow-eyebrow fade-up">Follow the Journey</p>
-      <h2 class="follow-headline fade-up">Life doesn't<br><em>wait.</em></h2>
+      <h2 class="follow-headline fade-up">The list<br>is <em>short.</em></h2>
 
       <div class="social-row fade-up">
         <a href="#" class="social-btn">Instagram</a>
@@ -913,30 +1048,42 @@
   </footer>
 
   <script>
-    // Nav scroll state
     const nav = document.getElementById('nav');
     window.addEventListener('scroll', () => {
       nav.classList.toggle('scrolled', window.scrollY > 60);
     }, { passive: true });
 
-    // Fade-up on scroll
     const io = new IntersectionObserver(entries => {
       entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
     }, { threshold: 0.08, rootMargin: '0px 0px -48px 0px' });
 
     document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
 
-    // Email join
     function onJoin(e) {
       e.preventDefault();
       const field = e.target.querySelector('.email-field');
       const btn   = e.target.querySelector('.email-btn');
-      btn.textContent  = 'Done';
+      btn.textContent = 'Done';
       btn.style.background = '#4a7856';
       field.value = '';
       field.placeholder = "You're in.";
       setTimeout(() => {
-        btn.textContent  = 'Join';
+        btn.textContent = 'Join';
+        btn.style.background = '';
+        field.placeholder = 'your@email.com';
+      }, 3200);
+    }
+
+    function onMerch(e) {
+      e.preventDefault();
+      const field = e.target.querySelector('.email-field');
+      const btn   = e.target.querySelector('.email-btn');
+      btn.textContent = 'Done';
+      btn.style.background = '#4a7856';
+      field.value = '';
+      field.placeholder = "You'll hear first.";
+      setTimeout(() => {
+        btn.textContent = 'Notify Me';
         btn.style.background = '';
         field.placeholder = 'your@email.com';
       }, 3200);
