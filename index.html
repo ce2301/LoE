@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Life of Excellence — first-person travel and lifestyle content. Everywhere worth being.">
+  <title>Life of Excellence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    /* ─── Reset ───────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:          #080808;
+      --bg-2:        #0d0d0d;
+      --bg-3:        #111111;
+      --text:        #ede0cc;
+      --text-muted:  #7a7268;
+      --gold:        #c8963c;
+      --gold-light:  #dea84a;
+      --cream:       #f5f0e8;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+      font-weight: 300;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ─── Nav ─────────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 28px 56px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(to bottom, rgba(8,8,8,0.95) 0%, transparent 100%);
+      transition: backdrop-filter 0.4s, background 0.4s;
+    }
+
+    nav.scrolled {
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      background: rgba(8,8,8,0.88);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15px;
+      font-weight: 400;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .nav-link {
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .nav-link:hover { color: var(--text); }
+
+    .nav-cta {
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-decoration: none;
+      border: 1px solid rgba(200, 150, 60, 0.35);
+      padding: 11px 22px;
+      transition: all 0.3s;
+    }
+
+    .nav-cta:hover {
+      background: var(--gold);
+      color: var(--bg);
+    }
+
+    /* ─── Hero ────────────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 56px 96px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse at 72% 28%, rgba(185, 125, 45, 0.09) 0%, transparent 55%),
+        radial-gradient(ellipse at 18% 78%, rgba(30, 50, 90, 0.14) 0%, transparent 48%),
+        radial-gradient(ellipse at 50% 100%, rgba(200, 150, 60, 0.04) 0%, transparent 40%),
+        linear-gradient(155deg, #0b0c13 0%, #080808 45%, #0c0809 100%);
+    }
+
+    /* SVG grain overlay */
+    .hero-grain {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      opacity: 0.18;
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    }
+
+    /* Subtle horizon line */
+    .hero-horizon {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 320px;
+      z-index: 1;
+      background: linear-gradient(to top, rgba(8,8,8,0.6) 0%, transparent 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 960px;
+    }
+
+    .hero-label {
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .hero-label::before {
+      content: '';
+      width: 32px;
+      height: 1px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .hero-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(60px, 9vw, 128px);
+      font-weight: 300;
+      line-height: 0.93;
+      letter-spacing: -0.02em;
+      color: var(--cream);
+      margin-bottom: 36px;
+    }
+
+    .hero-tagline em {
+      font-style: italic;
+      color: var(--text);
+    }
+
+    .hero-sub {
+      font-size: 13px;
+      font-weight: 300;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      max-width: 400px;
+      line-height: 1.9;
+      margin-bottom: 52px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--bg);
+      background: var(--gold);
+      text-decoration: none;
+      padding: 17px 40px;
+      display: inline-block;
+      transition: background 0.3s;
+    }
+
+    .btn-primary:hover { background: var(--gold-light); }
+
+    .btn-ghost {
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: color 0.3s;
+    }
+
+    .btn-ghost::after { content: '→'; }
+    .btn-ghost:hover { color: var(--text); }
+
+    /* Scroll indicator */
+    .hero-scroll {
+      position: absolute;
+      right: 56px;
+      bottom: 40px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .scroll-label {
+      font-size: 8px;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      writing-mode: vertical-rl;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 64px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: pulse-line 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulse-line {
+      0%, 100% { transform: scaleY(1); opacity: 1; }
+      50%       { transform: scaleY(0.4); opacity: 0.25; }
+    }
+
+    /* ─── Shared section structure ────────────────────────────── */
+    section { position: relative; }
+
+    .inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 128px 56px;
+    }
+
+    .s-label {
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    /* ─── Experience ──────────────────────────────────────────── */
+    #experience {
+      background: var(--bg-2);
+      border-top: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 48px;
+      margin-bottom: 80px;
+    }
+
+    .exp-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(40px, 5vw, 68px);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      max-width: 500px;
+    }
+
+    .exp-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      max-width: 340px;
+      line-height: 1.9;
+      flex-shrink: 0;
+    }
+
+    .exp-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .exp-card {
+      background: var(--bg-3);
+      padding: 52px 44px;
+      border: 1px solid rgba(255,255,255,0.03);
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.4s;
+    }
+
+    .exp-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0;
+      transition: opacity 0.5s;
+    }
+
+    .exp-card:hover::before { opacity: 1; }
+    .exp-card:hover { border-color: rgba(200,150,60,0.12); }
+
+    .card-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 52px;
+      font-weight: 300;
+      color: rgba(200, 150, 60, 0.12);
+      line-height: 1;
+      margin-bottom: 36px;
+    }
+
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
+      font-weight: 400;
+      margin-bottom: 16px;
+      letter-spacing: 0.02em;
+    }
+
+    .card-body {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.88;
+    }
+
+    /* ─── Footage ─────────────────────────────────────────────── */
+    #footage {
+      background: var(--bg);
+      border-top: 1px solid rgba(255,255,255,0.04);
+    }
+
+    #footage .inner {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 96px;
+      align-items: center;
+    }
+
+    .footage-frame {
+      aspect-ratio: 4/5;
+      background:
+        radial-gradient(ellipse at 35% 35%, rgba(185,125,45,0.13) 0%, transparent 55%),
+        radial-gradient(ellipse at 65% 70%, rgba(15,35,75,0.22) 0%, transparent 52%),
+        linear-gradient(160deg, #0e0e0e 0%, #080808 100%);
+      border: 1px solid rgba(255,255,255,0.05);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px;
+    }
+
+    /* Viewfinder corners */
+    .footage-frame::before,
+    .footage-frame::after {
+      content: '';
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      opacity: 0.45;
+    }
+
+    .footage-frame::before {
+      top: 20px; left: 20px;
+      border-left: 1px solid var(--gold);
+      border-top: 1px solid var(--gold);
+    }
+
+    .footage-frame::after {
+      bottom: 20px; right: 20px;
+      border-right: 1px solid var(--gold);
+      border-bottom: 1px solid var(--gold);
+    }
+
+    .frame-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .frame-rec {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 8px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(200, 60, 60, 0.7);
+    }
+
+    .rec-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(200, 60, 60, 0.8);
+      animation: blink 1.8s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.2; }
+    }
+
+    .frame-meta {
+      font-size: 8px;
+      letter-spacing: 0.2em;
+      color: rgba(200, 150, 60, 0.4);
+    }
+
+    .frame-bottom {
+      font-size: 9px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .footage-copy .s-label { margin-bottom: 36px; }
+
+    .footage-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 4vw, 58px);
+      font-weight: 300;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      margin-bottom: 32px;
+    }
+
+    .footage-body {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.9;
+      margin-bottom: 48px;
+    }
+
+    .scene-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .scene-list li {
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .scene-list li::before {
+      content: '';
+      width: 28px;
+      height: 1px;
+      background: var(--gold);
+      flex-shrink: 0;
+      opacity: 0.6;
+    }
+
+    /* ─── Partners ────────────────────────────────────────────── */
+    #partners {
+      background: var(--bg-2);
+      border-top: 1px solid rgba(255,255,255,0.04);
+    }
+
+    #licensing {
+      background: var(--bg);
+      border-top: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .biz-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 128px;
+      align-items: start;
+    }
+
+    .biz-label-block {
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 40px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .biz-label-block::before {
+      content: '';
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .biz-headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(38px, 4.5vw, 60px);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      margin-bottom: 32px;
+    }
+
+    .biz-body {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.9;
+      margin-bottom: 40px;
+    }
+
+    .biz-stats {
+      display: flex;
+      gap: 56px;
+      padding: 28px 0;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      margin-bottom: 44px;
+    }
+
+    .stat { display: flex; flex-direction: column; gap: 6px; }
+
+    .stat-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 38px;
+      font-weight: 300;
+      color: var(--cream);
+      line-height: 1;
+    }
+
+    .stat-lbl {
+      font-size: 8px;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .biz-right { padding-top: 112px; }
+
+    .contact-card {
+      border: 1px solid rgba(255,255,255,0.07);
+      padding: 44px;
+      background: var(--bg-3);
+    }
+
+    .contact-tag {
+      font-size: 9px;
+      letter-spacing: 0.38em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .contact-email {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 21px;
+      font-weight: 300;
+      color: var(--text);
+      text-decoration: none;
+      display: block;
+      margin-bottom: 24px;
+      transition: color 0.3s;
+      word-break: break-all;
+    }
+
+    .contact-email:hover { color: var(--gold); }
+
+    .contact-note {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.75;
+    }
+
+    /* ─── Follow ──────────────────────────────────────────────── */
+    #follow {
+      background: #060606;
+      border-top: 1px solid rgba(255,255,255,0.04);
+    }
+
+    #follow .inner {
+      text-align: center;
+      padding: 168px 56px;
+    }
+
+    .follow-eyebrow {
+      font-size: 9px;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 36px;
+    }
+
+    .follow-headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(52px, 8vw, 108px);
+      font-weight: 300;
+      line-height: 0.93;
+      letter-spacing: -0.02em;
+      color: var(--cream);
+      margin-bottom: 72px;
+    }
+
+    .follow-headline em {
+      font-style: italic;
+      color: var(--text);
+    }
+
+    .social-row {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 80px;
+      flex-wrap: wrap;
+    }
+
+    .social-btn {
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.09);
+      padding: 15px 32px;
+      display: inline-block;
+      transition: all 0.3s;
+    }
+
+    .social-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .email-block {
+      max-width: 460px;
+      margin: 0 auto;
+    }
+
+    .email-block p {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .email-row {
+      display: flex;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .email-field {
+      flex: 1;
+      background: transparent;
+      border: none;
+      padding: 17px 22px;
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--text);
+      outline: none;
+      letter-spacing: 0.04em;
+    }
+
+    .email-field::placeholder { color: var(--text-muted); }
+
+    .email-btn {
+      background: var(--gold);
+      border: none;
+      padding: 17px 26px;
+      font-family: 'Inter', sans-serif;
+      font-size: 9px;
+      font-weight: 400;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--bg);
+      cursor: pointer;
+      transition: background 0.3s;
+      flex-shrink: 0;
+    }
+
+    .email-btn:hover { background: var(--gold-light); }
+
+    /* ─── Footer ──────────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.04);
+      padding: 28px 56px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(122,114,104,0.6);
+    }
+
+    .footer-copy {
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: rgba(122,114,104,0.35);
+    }
+
+    /* ─── Scroll animations ───────────────────────────────────── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s ease, transform 0.85s ease;
+    }
+
+    .fade-up.in { opacity: 1; transform: translateY(0); }
+
+    /* ─── Responsive ──────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      nav { padding: 20px 24px; }
+      .nav-links { display: none; }
+
+      #hero { padding: 0 24px 72px; }
+      .hero-scroll { display: none; }
+
+      .inner { padding: 88px 24px; }
+
+      .exp-header { flex-direction: column; gap: 24px; }
+      .exp-grid { grid-template-columns: 1fr; gap: 2px; }
+
+      #footage .inner { grid-template-columns: 1fr; gap: 56px; }
+      .footage-frame { aspect-ratio: 16/9; }
+
+      .biz-grid { grid-template-columns: 1fr; gap: 60px; }
+      .biz-right { padding-top: 0; }
+      .biz-stats { flex-wrap: wrap; gap: 28px; }
+
+      .social-row { flex-direction: column; align-items: center; }
+
+      footer { flex-direction: column; gap: 10px; text-align: center; padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Nav ──────────────────────────────────────────────────── -->
+  <nav id="nav">
+    <a href="#" class="nav-logo">Life of Excellence</a>
+    <div class="nav-links">
+      <a href="#experience" class="nav-link">The Experience</a>
+      <a href="#partners"   class="nav-link">Brand Partners</a>
+      <a href="#licensing"  class="nav-link">Licensing</a>
+      <a href="#follow"     class="nav-cta">Follow</a>
+    </div>
+  </nav>
+
+  <!-- ── Hero ─────────────────────────────────────────────────── -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grain"></div>
+    <div class="hero-horizon"></div>
+
+    <div class="hero-content">
+      <p class="hero-label">Life of Excellence</p>
+      <h1 class="hero-tagline">
+        Everywhere<br>
+        worth<br>
+        <em>being.</em>
+      </h1>
+      <p class="hero-sub">First-person travel. Cinematic living. A lifestyle brand built around the places, people, and moments that define a life well moved through.</p>
+      <div class="hero-ctas">
+        <a href="#follow"     class="btn-primary">Follow the Journey</a>
+        <a href="#experience" class="btn-ghost">See what we do</a>
+      </div>
+    </div>
+
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      <span class="scroll-label">Scroll</span>
+    </div>
+  </section>
+
+  <!-- ── The Experience ───────────────────────────────────────── -->
+  <section id="experience">
+    <div class="inner">
+      <div class="exp-header fade-up">
+        <div>
+          <p class="s-label">The Experience</p>
+          <h2 class="exp-title">Three things.<br>Every time.</h2>
+        </div>
+        <p class="exp-desc">Life of Excellence is built around three elements that define the way we move through the world. Not content pillars. Not trends. A way of being.</p>
+      </div>
+
+      <div class="exp-grid">
+        <div class="exp-card fade-up">
+          <div class="card-num">01</div>
+          <h3 class="card-title">Places</h3>
+          <p class="card-body">The harbors, the coastlines, the cities worth arriving in. Ferry crossings at dawn. Rooftop dinners above a skyline you've never stood in front of. The world's corners that reward the men who move.</p>
+        </div>
+
+        <div class="exp-card fade-up" style="transition-delay:0.14s">
+          <div class="card-num">02</div>
+          <h3 class="card-title">People</h3>
+          <p class="card-body">Culture isn't observed from a distance — it's entered. Every destination is defined by the people who make it real. Beautiful, present, alive. We're not watching the world. We're in it.</p>
+        </div>
+
+        <div class="exp-card fade-up" style="transition-delay:0.28s">
+          <div class="card-num">03</div>
+          <h3 class="card-title">Perspective</h3>
+          <p class="card-body">First-person. Always. We don't show you the life — we put you in it. POV footage from Meta smart glasses. The view from inside the experience, not watching it happen from the outside.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── The Footage ───────────────────────────────────────────── -->
+  <section id="footage">
+    <div class="inner">
+      <div class="footage-frame fade-up">
+        <div class="frame-top">
+          <div class="frame-rec">
+            <div class="rec-dot"></div>
+            REC
+          </div>
+          <div class="frame-meta">POV — META GLASSES</div>
+        </div>
+        <div class="frame-bottom">First-person footage library — in production</div>
+      </div>
+
+      <div class="footage-copy fade-up" style="transition-delay:0.18s">
+        <p class="s-label">The Footage</p>
+        <h2 class="footage-title">You don't watch it.<br>You're in it.</h2>
+        <p class="footage-body">Every frame is shot from inside the experience. No camera crew. No tripod. The Meta glasses see what we see — and the iPhone catches what they miss. The result is a growing library of first-person travel footage that doesn't exist anywhere else.</p>
+        <ul class="scene-list">
+          <li>Harbor crossings at first light</li>
+          <li>Rooftop dinners above the city</li>
+          <li>Coastlines you haven't stood on yet</li>
+          <li>Ferry decks in open water</li>
+          <li>Streets nobody puts on a postcard</li>
+          <li>The moments between the moments</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Brand Partners ───────────────────────────────────────── -->
+  <section id="partners">
+    <div class="inner">
+      <div class="biz-grid">
+        <div>
+          <div class="biz-label-block fade-up">Brand Partners</div>
+          <h2 class="biz-headline fade-up">Reach men<br>who move.</h2>
+          <p class="biz-body fade-up">Life of Excellence reaches men 25–45. Decision-makers. Travelers. Buyers. Men who have already decided to live differently and are looking for brands that understand that. They don't respond to interruption. They respond to alignment.</p>
+
+          <div class="biz-stats fade-up">
+            <div class="stat">
+              <span class="stat-val">25–45</span>
+              <span class="stat-lbl">Core Audience</span>
+            </div>
+            <div class="stat">
+              <span class="stat-val">POV</span>
+              <span class="stat-lbl">Format</span>
+            </div>
+            <div class="stat">
+              <span class="stat-val">Travel</span>
+              <span class="stat-lbl">Vertical</span>
+            </div>
+          </div>
+
+          <p class="biz-body fade-up" style="margin-bottom:0">Brand deal inquiries, partnership proposals, and co-production opportunities. If your brand belongs in the life we're documenting, let's talk.</p>
+        </div>
+
+        <div class="biz-right fade-up" style="transition-delay:0.2s">
+          <div class="contact-card">
+            <p class="contact-tag">Brand Partnership Inquiry</p>
+            <a href="mailto:partners@lifeofexcellence.com" class="contact-email">partners@lifeofexcellence.com</a>
+            <p class="contact-note">Include your brand, what you're building toward, and why you think you belong here. We read everything. We respond to the right fits.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Content Licensing ─────────────────────────────────────── -->
+  <section id="licensing">
+    <div class="inner">
+      <div class="biz-grid">
+        <div>
+          <div class="biz-label-block fade-up">Content Licensing</div>
+          <h2 class="biz-headline fade-up">The library<br>is growing.</h2>
+          <p class="biz-body fade-up">We're building a first-person travel footage library unlike anything currently in production. POV from Meta smart glasses. Cinematic iPhone. Real experiences in real destinations — no sets, no simulations, no stock. If you're a media company, streaming platform, editorial brand, or travel company that needs this aesthetic, we're building exactly what you're looking for.</p>
+          <p class="biz-body fade-up" style="margin-bottom:0">Footage licensing. Branded content packages. Format development. Let's talk about what fits your production pipeline.</p>
+        </div>
+
+        <div class="biz-right fade-up" style="transition-delay:0.2s">
+          <div class="contact-card">
+            <p class="contact-tag">Licensing Inquiry</p>
+            <a href="mailto:licensing@lifeofexcellence.com" class="contact-email">licensing@lifeofexcellence.com</a>
+            <p class="contact-note">Tell us what you're producing, your timeline, and the aesthetic you're working toward. The library is available now and expanding monthly.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Follow ────────────────────────────────────────────────── -->
+  <section id="follow">
+    <div class="inner">
+      <p class="follow-eyebrow fade-up">Follow the Journey</p>
+      <h2 class="follow-headline fade-up">Life doesn't<br><em>wait.</em></h2>
+
+      <div class="social-row fade-up">
+        <a href="#" class="social-btn">Instagram</a>
+        <a href="#" class="social-btn">TikTok</a>
+      </div>
+
+      <div class="email-block fade-up">
+        <p>First to know when we drop.</p>
+        <form class="email-row" onsubmit="onJoin(event)">
+          <input type="email" class="email-field" placeholder="your@email.com" required>
+          <button type="submit" class="email-btn">Join</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ───────────────────────────────────────────────── -->
+  <footer>
+    <p class="footer-logo">Life of Excellence</p>
+    <p class="footer-copy">&copy; 2026 Life of Excellence. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Nav scroll state
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    // Fade-up on scroll
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+    }, { threshold: 0.08, rootMargin: '0px 0px -48px 0px' });
+
+    document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
+
+    // Email join
+    function onJoin(e) {
+      e.preventDefault();
+      const field = e.target.querySelector('.email-field');
+      const btn   = e.target.querySelector('.email-btn');
+      btn.textContent  = 'Done';
+      btn.style.background = '#4a7856';
+      field.value = '';
+      field.placeholder = "You're in.";
+      setTimeout(() => {
+        btn.textContent  = 'Join';
+        btn.style.background = '';
+        field.placeholder = 'your@email.com';
+      }, 3200);
+    }
+  </script>
+</body>
+</html>
